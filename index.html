@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SennaBeauty | Türkiye'nin En İyi Kişiselleştirilmiş Makyaj ve Kozmetik Platformu</title>
+    <meta name="description" content="SennaBeauty ile kişisel güzellik deneyiminizi keşfedin. Size özel makyaj önerileri, en iyi kozmetik ürünleri ve profesyonel güzellik ipuçları.">
+    <meta name="keywords" content="SennaBeauty, makyaj, kozmetik, kişisel güzellik, makyaj önerileri, ruj, fondöten, allık, maskara, far paleti, eyeliner, kapatıcı, aydınlatıcı">
+    <meta name="author" content="SennaBeauty">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.sennabeauty.com" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.sennabeauty.com">
+    <meta property="og:title" content="SennaBeauty | Kişiselleştirilmiş Makyaj ve Kozmetik Platformu">
+    <meta property="og:description" content="Size özel makyaj önerileri ve en iyi kozmetik ürünleri ile güzellik dünyasını keşfedin.">
+    <meta property="og:image" content="https://www.sennabeauty.com/miniresim.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.sennabeauty.com">
+    <meta property="twitter:title" content="SennaBeauty | Kişiselleştirilmiş Makyaj ve Kozmetik Platformu">
+    <meta property="twitter:description" content="Size özel makyaj önerileri ve en iyi kozmetik ürünleri ile güzellik dünyasını keşfedin.">
+    <meta property="twitter:image" content="https://www.sennabeauty.com/miniresim.png">
+
+    <link rel="icon" href="miniresim.png" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <meta name="google-site-verification" content="6jWGCuJYJvMR4AhkNzQeknkBnBPGCc2DZ6NwPsthIdo" />
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <h1>SennaBeauty</h1>
+                <p class="tagline"><span class="lang-text" data-tr="Kişisel Güzellik Deneyiminiz" data-en="Your Personal Beauty Experience">Kişisel Güzellik Deneyiminiz</span></p>
+            </div>
+            <div class="search-container">
+                <form id="search-form" onsubmit="return performSearch()">
+                    <input type="text" id="search-input" placeholder="Ürün veya kategori ara..." data-tr-placeholder="Ürün veya kategori ara..." data-en-placeholder="Search products or categories..." required>
+                    <button type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+            <div class="user-prefs">
+                <div class="language-switcher">
+                    <button id="lang-btn" onclick="toggleLanguageDropdown()">
+                        <i class="fas fa-globe"></i> <span id="current-lang">TR</span>
+                    </button>
+                    <div id="language-dropdown" class="language-dropdown">
+                        <div class="lang-option" onclick="changeLanguage('tr')">
+                            <span class="lang-flag">🇹🇷</span> Türkçe
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('en')">
+                            <span class="lang-flag">🇬🇧</span> English
+                        </div>
+                    </div>
+                </div>
+                <div class="cart-button">
+                    <button id="cart-btn" onclick="toggleCartPanel()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge">0</span>
+                    </button>
+                    <div id="cart-panel" class="cart-panel">
+                        <div class="cart-header">
+                            <h3><span class="lang-text" data-tr="Sepetim" data-en="My Cart">Sepetim</span></h3>
+                            <button class="close-btn" onclick="toggleCartPanel()"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div id="cart-items" class="cart-items">
+                            <!-- Sepet ürünleri burada gösterilecek -->
+                        </div>
+                        <div id="cart-empty" class="cart-empty">
+                            <p><span class="lang-text" data-tr="Sepetiniz boş" data-en="Your cart is empty">Sepetiniz boş</span></p>
+                            <i class="fas fa-shopping-basket"></i>
+                        </div>
+                        <div class="cart-footer">
+                            <div class="cart-total">
+                                <span class="lang-text" data-tr="Toplam:" data-en="Total:">Toplam:</span>
+                                <strong id="cart-total-price">0.00 TL</strong>
+                            </div>
+                            <button class="checkout-btn">
+                                <span class="lang-text" data-tr="Sepeti Onayla" data-en="Checkout">Sepeti Onayla</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button id="pref-btn" onclick="togglePreferencesPanel()">
+                    <i class="fas fa-user-cog"></i> <span class="lang-text" data-tr="Tercihlerim" data-en="Preferences">Tercihlerim</span>
+                </button>
+                <div id="preferences-panel" class="preferences-panel">
+                    <button class="close-btn" onclick="togglePreferencesPanel()"><i class="fas fa-times"></i></button>
+                    <h3>Makyaj Tercihleriniz</h3>
+                    <form id="pref-quick-form">
+                        <div class="form-group">
+                            <label>Cilt Tipiniz:</label>
+                            <select name="skin-type">
+                                <option value="normal">Normal</option>
+                                <option value="dry">Kuru</option>
+                                <option value="oily">Yağlı</option>
+                                <option value="combination">Karma</option>
+                                <option value="sensitive">Hassas</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Cilt Tonunuz:</label>
+                            <select name="skin-tone">
+                                <option value="fair">Açık</option>
+                                <option value="light">Açık-Orta</option>
+                                <option value="medium">Orta</option>
+                                <option value="tan">Buğday</option>
+                                <option value="deep">Koyu</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Makyaj Yapma Sıklığınız:</label>
+                            <select name="makeup-frequency">
+                                <option value="daily">Gündelik</option>
+                                <option value="occasional">Ara Sıra</option>
+                                <option value="professional">Profesyonel</option>
+                                <option value="special">Özel Günler</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Ne Tarz Ürünler Görmek İstersiniz:</label>
+                            <select name="product-style">
+                                <option value="trending">Trend Ürünler</option>
+                                <option value="natural">Doğal İçerikli</option>
+                                <option value="affordable">Uygun Fiyatlı</option>
+                                <option value="luxury">Lüks Ürünler</option>
+                                <option value="vegan">Vegan</option>
+                            </select>
+                        </div>
+                        
+                        <div class="pref-actions">
+                            <button type="button" onclick="saveQuickPreferences()">Kaydet</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <nav>
+            <ul id="categories">
+                <li onclick="showHome()"><i class="fas fa-home"></i> <span class="lang-text" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</span></li>
+                <li onclick="selectCategory('Ruj')"><i class="fas fa-lips"></i> <span class="lang-text" data-tr="Ruj" data-en="Lipstick">Ruj</span></li>
+                <li onclick="selectCategory('Fondöten')"><i class="fas fa-blender"></i> <span class="lang-text" data-tr="Fondöten" data-en="Foundation">Fondöten</span></li>
+                <li onclick="selectCategory('Allık')"><i class="fas fa-paint-brush"></i> <span class="lang-text" data-tr="Allık" data-en="Blush">Allık</span></li>
+                <li onclick="selectCategory('Maskara')"><i class="fas fa-eye"></i> <span class="lang-text" data-tr="Maskara" data-en="Mascara">Maskara</span></li>
+                <li onclick="selectCategory('Far Paleti')"><i class="fas fa-palette"></i> <span class="lang-text" data-tr="Far Paleti" data-en="Eyeshadow Palette">Far Paleti</span></li>
+                <li onclick="selectCategory('Eyeliner')"><i class="fas fa-pen-fancy"></i> <span class="lang-text" data-tr="Eyeliner" data-en="Eyeliner">Eyeliner</span></li>
+                <li onclick="selectCategory('Kapatıcı')"><i class="fas fa-magic"></i> <span class="lang-text" data-tr="Kapatıcı" data-en="Concealer">Kapatıcı</span></li>
+                <li onclick="selectCategory('Aydınlatıcı')"><i class="fas fa-sun"></i> <span class="lang-text" data-tr="Aydınlatıcı" data-en="Highlighter">Aydınlatıcı</span></li>
+                <li onclick="selectCategory('Kaş Ürünü')"><i class="fas fa-brush"></i> <span class="lang-text" data-tr="Kaş Ürünü" data-en="Brow Product">Kaş Ürünü</span></li>
+                <li onclick="selectCategory('Makyaj Bazı')"><i class="fas fa-layer-group"></i> <span class="lang-text" data-tr="Makyaj Bazı" data-en="Makeup Primer">Makyaj Bazı</span></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="main-header">
+            <h2 id="main-title"><span class="lang-text" data-tr="Önerilen Ürünler" data-en="Recommended Products">Önerilen Ürünler</span></h2>
+            <div id="recommendation-info" class="recommendation-info">
+                <i class="fas fa-info-circle"></i> <span class="lang-text" data-tr="Size özel seçilmiş ürünler" data-en="Products specially selected for you">Size özel seçilmiş ürünler</span>
+            </div>
+        </div>
+        
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p><span class="lang-text" data-tr="Önerileriniz hazırlanıyor..." data-en="Preparing your recommendations...">Önerileriniz hazırlanıyor...</span></p>
+        </div>
+        
+        <div id="product-list" class="product-list">
+            <!-- Ürünler burada gösterilecek -->
+        </div>
+    </main>
+
+    <!-- Ürün Detay Modalı -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content product-modal-content">
+            <span class="close" onclick="window.app.closeProductModal()">&times;</span>
+            <div id="product-modal-content">
+                <!-- Ürün detayları burada gösterilecek -->
+            </div>
+            <div id="product-comments" class="product-comments">
+                <h4><span class="lang-text" data-tr="Yorumlar" data-en="Reviews">Yorumlar</span></h4>
+                <div id="comments-container" class="comments-container">
+                    <!-- Yorumlar burada gösterilecek -->
+                </div>
+                <div class="comment-form">
+                    <h5><span class="lang-text" data-tr="Yorum Ekle" data-en="Add a Review">Yorum Ekle</span></h5>
+                    <form id="comment-form" onsubmit="return addComment()">
+                        <div class="form-group">
+                            <input type="text" id="comment-name" data-tr-placeholder="Adınız" data-en-placeholder="Your Name" placeholder="Adınız" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="comment-text" data-tr-placeholder="Yorumunuz..." data-en-placeholder="Your review..." placeholder="Yorumunuz..." required></textarea>
+                        </div>
+                        <div class="form-group rating-input">
+                            <label><span class="lang-text" data-tr="Puanınız:" data-en="Your Rating:">Puanınız:</span></label>
+                            <div class="star-rating">
+                                <input type="radio" id="star5" name="comment-rating" value="5" /><label for="star5"></label>
+                                <input type="radio" id="star4" name="comment-rating" value="4" /><label for="star4"></label>
+                                <input type="radio" id="star3" name="comment-rating" value="3" /><label for="star3"></label>
+                                <input type="radio" id="star2" name="comment-rating" value="2" /><label for="star2"></label>
+                                <input type="radio" id="star1" name="comment-rating" value="1" /><label for="star1"></label>
+                            </div>
+                        </div>
+                        <button type="submit"><span class="lang-text" data-tr="Yorum Yap" data-en="Submit Review">Yorum Yap</span></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="products.js"></script>
+    <script type="module" src="script.js"></script>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>SennaBeauty</h4>
+                <p><span class="lang-text" data-tr="Kişiselleştirilmiş makyaj önerileri ve en iyi kozmetik ürünleri ile sizlere hizmet veriyoruz." data-en="We provide you with personalized makeup recommendations and the best cosmetic products.">Kişiselleştirilmiş makyaj önerileri ve en iyi kozmetik ürünleri ile sizlere hizmet veriyoruz.</span></p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4><span class="lang-text" data-tr="Hızlı Bağlantılar" data-en="Quick Links">Hızlı Bağlantılar</span></h4>
+                <ul>
+                    <li><a href="#"><span class="lang-text" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</span></a></li>
+                    <li><a href="#"><span class="lang-text" data-tr="Ürünler" data-en="Products">Ürünler</span></a></li>
+                    <li><a href="#"><span class="lang-text" data-tr="Markalar" data-en="Brands">Markalar</span></a></li>
+                    <li><a href="#"><span class="lang-text" data-tr="Kampanyalar" data-en="Promotions">Kampanyalar</span></a></li>
+                    <li><a href="#"><span class="lang-text" data-tr="Blog" data-en="Blog">Blog</span></a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><span class="lang-text" data-tr="Yardım" data-en="Help">Yardım</span></h4>
+                <ul>
+                    <li><a href="#"><span class="lang-text" data-tr="Sıkça Sorulan Sorular" data-en="Frequently Asked Questions">Sıkça Sorulan Sorular</span></a></li>
+                    <li><a href="#"><span class="lang-text" data-tr="Kargo ve Teslimat" data-en="Shipping & Delivery">Kargo ve Teslimat</span></a></li>
+                    <li><a href="#"><span class="lang-text" data-tr="İade ve Değişim" data-en="Returns & Exchanges">İade ve Değişim</span></a></li>
+                    <li><a href="#"><span class="lang-text" data-tr="Kullanım Koşulları" data-en="Terms of Use">Kullanım Koşulları</span></a></li>
+                    <li><a href="#"><span class="lang-text" data-tr="Gizlilik Politikası" data-en="Privacy Policy">Gizlilik Politikası</span></a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><span class="lang-text" data-tr="İletişim" data-en="Contact">İletişim</span></h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> <span class="lang-text" data-tr="Atatürk Mah. Güzellik Cad. No:123, İstanbul" data-en="Ataturk District, Beauty St. No:123, Istanbul">Atatürk Mah. Güzellik Cad. No:123, İstanbul</span></li>
+                    <li><i class="fas fa-phone"></i> +90 (212) 123 45 68</li>
+                    <li><i class="fas fa-envelope"></i> info@sennabeauty.com</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 SennaBeauty. <span class="lang-text" data-tr="Tüm hakları saklıdır. | Telif Hakları" data-en="All rights reserved. | Copyright">Tüm hakları saklıdır. | Telif Hakları</span></p>
+        </div>
+    </footer>
+</body>
+</html>
