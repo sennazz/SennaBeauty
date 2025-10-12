@@ -154,6 +154,24 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Sepet içeriğini yükle
     renderCart();
+
+    // Sıkça Sorulan Sorular (FAQ) için accordion işlevselliği
+
+    var faqQuestions = document.querySelectorAll('.faq-question');
+    faqQuestions.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var item = btn.parentElement;
+        if(item.classList.contains('open')){
+          item.classList.remove('open');
+        } else {
+          // Aynı anda yalnızca bir tane açık kalsın istiyorsan:
+          document.querySelectorAll('.faq-item.open').forEach(function(openItem){
+            openItem.classList.remove('open');
+          });
+          item.classList.add('open');
+        }
+      })
+    });
 });
 
 // Global fonksiyon erişimini ayarla
@@ -309,9 +327,20 @@ function renderCurrentPage() {
                 try {
                     let recommendedProducts = getRecommendedProducts();
                     
+                    // HIZLI FİLTRE UYGULAMA - productStyle etiketiyle
+                    const selectedStyle = userData.preferences.productStyle;
+                    if (selectedStyle && selectedStyle !== 'trending') {
+                        // Bütün ürünleri etiketlere göre filtrele
+                        const filtered = recommendedProducts.filter(p => {
+                             return p.tags && p.tags.map(tag => tag.toLowerCase()).includes(selectedStyle.toLowerCase());
+                        });
+                        if (filtered && filtered.length > 0) {
+                            recommendedProducts = filtered;
+                        }
+                    }
+                    // Kullanıcı tercihleri doğrultusunda ürün sayısını belirle
+                    const productCount = userData.preferences.productCount || 8;
                     if (!recommendedProducts || recommendedProducts.length === 0) {
-                        // Kullanıcı tercihleri doğrultusunda ürün sayısını belirle
-                        const productCount = userData.preferences.productCount || 8;
                         recommendedProducts = getPopularProducts(productCount);
                     }
                     

@@ -1162,3 +1162,58 @@ footer {
     background-color: var(--dark-pink);
     transform: translateY(-2px);
 }
+
+/* Sıkça Sorulan Sorular (FAQ) Stilleri */
+.faq-section {
+    margin-top: 20px;
+    background: rgba(255,255,255, 0.10);
+    border-radius: 12px;
+    padding: 20px 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.faq-section h5 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+    text-align: left;
+}
+.faq-item {
+    margin-bottom: 12px;
+}
+.faq-question {
+    background: #fff;
+    color: var(--primary-color);
+    font-weight: 600;
+    border: none;
+    outline: none;
+    width: 100%;
+    text-align: left;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    transition: background 0.2s;
+}
+.faq-question:hover {
+    background: #ffe4ef;
+}
+.faq-answer {
+    background: #fff;
+    color: #444;
+    padding: 10px 16px 10px 40px;
+    border-radius: 0 0 8px 8px;
+    display: none;
+    font-size: 0.98em;
+}
+.faq-item.open .faq-answer {
+    display: block;
+}
+.faq-item .faq-question::after {
+    content: '\25BC';
+    float: right;
+    color: var(--primary-color);
+    transition: transform 0.2s;
+}
+.faq-item.open .faq-question::after {
+    transform: rotate(180deg);
+}

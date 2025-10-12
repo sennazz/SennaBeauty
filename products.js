@@ -9,7 +9,7 @@ const products = {
             rating: 4.7,
             description: "Uzun süre kalıcı, yoğun pigmentli kırmızı ruj. Dudaklara dolgunluk hissi verir.",
             colors: ["Kırmızı", "Bordo"],
-            tags: ["Popüler", "Yeni"]
+            tags: ["Popüler", "Yeni","Profesyonel"]
         },
         { 
             id: 2,
@@ -19,7 +19,7 @@ const products = {
             rating: 4.2,
             description: "Doğal görünüm sağlayan nude tonunda ruj. Tüm ten tonlarına uyum sağlar.",
             colors: ["Bej", "Şeftali", "Pembe"],
-            tags: ["Nude"]
+            tags: ["Nude","Gündelik"]
         },
         { 
             id: 3, 
@@ -41,7 +41,7 @@ const products = {
             rating: 4.7,
             description: "Hafif dokulu, orta kapatıcılığa sahip fondöten. Ciltte doğal bir görünüm sağlar.",
             colors: ["Açık", "Orta", "Koyu"],
-            tags: ["Krem", "Nemlendirici"]
+            tags: ["Krem", "Nemlendirici","Gündelik"]
         },
         { 
             id: 5,
@@ -51,7 +51,7 @@ const products = {
             rating: 4.8,
             description: "Yoğun kapatıcılık sağlayan fondöten. Lekeleri ve kusurları mükemmel şekilde kapatır.",
             colors: ["Açık", "Orta", "Koyu"],
-            tags: ["Yoğun", "Uzun Süre Kalıcı"]
+            tags: ["Yoğun", "Uzun Süre Kalıcı","Profesyonel"]
         },
         { 
             id: 6, 
@@ -61,7 +61,7 @@ const products = {
             rating: 4.4, 
             description: "Hassas ciltler için uygun, mineral içerikli hafif fondöten.", 
             colors: ["Çok Açık", "Açık", "Orta"], 
-            tags: ["Mineral", "Hassas Cilt"] 
+            tags: ["Mineral", "Hassas Cilt","Vegan"] 
         }
     ],
     "Allık": [
@@ -73,7 +73,7 @@ const products = {
             rating: 4.3,
             description: "Doğal bir pembe tonuyla yanaklara sağlıklı bir görünüm kazandırır.",
             colors: ["Pembe", "Şeftali"],
-            tags: ["Barbie","Doğal"]
+            tags: ["Barbie","Doğal","Gündelik"]
         },
         { 
             id: 8,
@@ -83,7 +83,7 @@ const products = {
             rating: 4.4,
             description: "Sıcak tonlarda yanaklara ışıltı kazandıran allık.",
             colors: ["Şeftali", "Altın"],
-            tags: ["Işıltılı"]
+            tags: ["Işıltılı","Gündelik"]
         },
         { 
             id: 9,
@@ -126,7 +126,7 @@ const products = {
             rating: 4.9,
             description: "Daha uzun kirpikler için gün boyu kalıcı maskara.",
             colors: ["Siyah"],
-            tags: ["Kıvırıcı","Kalıcı"]
+            tags: ["Kıvırıcı","Kalıcı","Trend Ürünler"]
         },
     ],
     "Far Paleti": [
@@ -138,7 +138,7 @@ const products = {
             rating: 4.7,
             description: "Günlük kullanım için ideal doğal tonlarda 12 renk far paleti.",
             colors: ["Nötr", "Sıcak"],
-            tags: ["Günlük","Çok Renkli"]
+            tags: ["Günlük","Çok Renkli","Gündelik"]
         },
         { 
             id: 14,
@@ -148,7 +148,7 @@ const products = {
             rating: 4.8,
             description: "Yaratıcı makyajlar için 16 canlı renk içeren far paleti.",
             colors: ["Parlak", "Pastel"],
-            tags: ["Renkli","Yaratıcı"]
+            tags: ["Renkli","Yaratıcı","Profesyonel"]
         },
         { 
             id: 15,
@@ -158,7 +158,7 @@ const products = {
             rating: 4.5,
             description: "Parlamaktan korkmayanlara.",
             colors: ["Parlak", "Pastel"],
-            tags: ["Simli","Yaratıcı"]
+            tags: ["Simli","Yaratıcı","Özel Günler"]
         }
     ],
     "Eyeliner": [
@@ -299,7 +299,7 @@ const products = {
             rating: 4.7,
             description: "Kuru ciltler için makyaj öncesi nemlendirici baz.",
             colors: ["Şeffaf"],
-            tags: ["Nemli",]
+            tags: ["Nemli","Vegan"]
         },
         {
             id: 29,
@@ -309,7 +309,7 @@ const products = {
             rating: 4.6,
             description: "Işıltı veren günlük makyaj bazı.",
             colors: ["Şeffaf"],
-            tags: ["Işıltılı",]
+            tags: ["Işıltılı","Profesyonel"]
         }
         
     ]
