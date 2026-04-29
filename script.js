@@ -146,8 +146,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // Ana sayfayı göster (sayfa ilk açıldığında)
     renderCurrentPage();
     
-    // Dil tercihini uygula
+    // Dil tercihini uygula (güvenli başlat)
     applyLanguage(currentLanguage);
+    // Eğer applyLanguage bundan sonra dinamik eklenecek içerikte de gerekirse çağrılması için global erişim ata
+    window.applyLanguage = applyLanguage;
     
     // Global erişim için fonksiyonları export et
     setupGlobalFunctions();
